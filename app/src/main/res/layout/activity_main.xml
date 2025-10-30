@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_background">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/titleTriCalc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="TriCalc"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Input Card (ScrollView added) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inputCardTriCalc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginTop="28dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardElevation="6dp"
+        app:layout_constraintTop_toBottomOf="@id/titleTriCalc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:gravity="center_horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Enter any 3 values"
+                    android:textSize="16sp"
+                    android:textColor="#3650E1"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="12dp"/>
+
+                <EditText
+                    android:id="@+id/inputSideA"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Side a"
+                    android:background="@drawable/rounded_input"
+                    android:textSize="16sp"
+                    android:textColor="#333333"
+                    android:inputType="numberDecimal"
+                    android:layout_marginBottom="8dp"
+                    android:padding="10dp"/>
+
+                <EditText
+                    android:id="@+id/inputSideB"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Side b"
+                    android:background="@drawable/rounded_input"
+                    android:textSize="16sp"
+                    android:textColor="#333333"
+                    android:inputType="numberDecimal"
+                    android:layout_marginBottom="8dp"
+                    android:padding="10dp"/>
+
+                <EditText
+                    android:id="@+id/inputSideC"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Side c"
+                    android:background="@drawable/rounded_input"
+                    android:textSize="16sp"
+                    android:textColor="#333333"
+                    android:inputType="numberDecimal"
+                    android:layout_marginBottom="8dp"
+                    android:padding="10dp"/>
+
+                <EditText
+                    android:id="@+id/inputAngleA"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Angle A (°)"
+                    android:background="@drawable/rounded_input"
+                    android:textSize="16sp"
+                    android:textColor="#333333"
+                    android:inputType="numberDecimal"
+                    android:layout_marginBottom="8dp"
+                    android:padding="10dp"/>
+
+                <EditText
+                    android:id="@+id/inputAngleB"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Angle B (°)"
+                    android:background="@drawable/rounded_input"
+                    android:textSize="16sp"
+                    android:textColor="#333333"
+                    android:inputType="numberDecimal"
+                    android:layout_marginBottom="8dp"
+                    android:padding="10dp"/>
+
+                <EditText
+                    android:id="@+id/inputAngleC"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Angle C (°)"
+                    android:background="@drawable/rounded_input"
+                    android:textSize="16sp"
+                    android:textColor="#333333"
+                    android:inputType="numberDecimal"
+                    android:layout_marginBottom="12dp"
+                    android:padding="10dp"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSolveTriangle"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="SOLVE"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/blue_gradient"
+                    android:textSize="18sp"
+                    android:layout_marginTop="10dp"/>
+            </LinearLayout>
+        </ScrollView>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Result Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/resultCardTriCalc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        app:cardCornerRadius="18dp"
+        app:cardBackgroundColor="#E3F2FD"
+        app:layout_constraintTop_toBottomOf="@id/inputCardTriCalc"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="22dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:id="@+id/textTriangleResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Result will appear here"
+                android:textColor="#00B8D9"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="18dp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Button column: copy, share, reset (vertical order) -->
+    <LinearLayout
+        android:id="@+id/bottomBarTriCalc"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="28dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnCopyTriangle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="COPY"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/copy"
+            android:textSize="18sp"
+            android:layout_marginEnd="12dp"
+            android:visibility="gone"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnShareTriangle"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="SHARE"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/share"
+            android:textSize="18sp"
+            android:layout_marginEnd="12dp"
+            android:visibility="gone"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnResetTriCalc"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="RESET"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/restart"
+            android:textSize="18sp"/>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
